@@ -243,11 +243,21 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 ## Insights
 
-1. Fraud & Risk Management
+##### 1. Fraud & Risk 
+• Investigate the Confusion Matrix: Your model shows 100% accuracy (790 True Negatives, 10 True Positives, and 0 False Positives/Negatives). In real-world financial data, a zero-error rate is rare and usually indicates overfitting or data leakage (where target information accidentally leaks into the training features).
+• Address Class Imbalance: Out of 800 total transactions, only 10 (1.25%) are flagged as fraud. Relying on raw accuracy can be misleading with this level of imbalance; ensure you are evaluating the model using Precision-Recall curves on unseen out-of-time test data.
 
-2. Revenue & Growth Analytics
+##### 2. Revenue & Growth Analytics
+
+• High Volume Does Not Equal High Value: Your top regions by transaction count—International (133), West (128), and East (120)—do not appear in your top regions by revenue. Conversely, South ($22M), Central ($16M), and North-East ($15M) generate massive revenue from a much lower transaction volume, indicating high-ticket enterprise or B2B activity in those areas.
+• Severe Data Categorization Gaps: The "Unknown" merchant category holds the highest Average Order Value (AOV) at 286,211.84, nearly double the second-highest category (Grocery at 169,460.90). Leaving your highest-value transactions uncategorized hides your most profitable revenue stream.
+• Anomalous Revenue Spike: In the Daily Amount Growth by Currency chart, a single outlier spike reaches over 250k around late September/October 2023, while daily baseline performance stays near zero. This single event is likely skewing your overall averages.
+• Low Daily Transaction Frequency: Transaction volume fluctuates strictly between 1 and 3 transactions per day across all types (Deposits, Fees, Purchases, Refunds, Transfers, Withdrawals). Your business relies on low-frequency, high-value transactions rather than high-volume retail flow.
+• Dashboard Design Flaws: On the right side of the dashboard, the categorical legend (INR, International, Deposit, etc.) overlaps directly with the continuous color scale bar (100k–250k), making it impossible to read color mappings accurately.
 
 3. Customer Segmentation & Engagement
+
+
 
 4. Operational Efficiency
 
@@ -256,8 +266,23 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 1. Fraud & Risk Management
 
+• Tighten Controls on Top Categories: Focus real-time verification (like 2FA or step-up authentication) on Utilities (3 flags), Entertainment (2 flags), and Online Shopping (2 flags), which account for 70% of all flagged activity.
+• Monitor Key Regions: Central, International, South, and West regions each show 2 flagged transactions. Specifically, watch out for Online Shopping in the South/West and Entertainment in Central/International, as shown in the Risk Concentration heatmap
+
 2. Revenue & Growth Analytics
+
+1. Fix Data Ingestion & Merchant Tagging (Immediate)
+	• Audit the transactions falling under the "Unknown" merchant category to identify the underlying industry or client type.
+	• Investigate the late-2023 spike (>250k) to confirm whether it was a legitimate one-off enterprise payment, a bulk transfer, or a duplicate data entry error.
+2. Reallocate Marketing & Sales Focus (Short-Term)
+	• Double down on South, Central, and North-East: Focus high-touch sales and retention efforts here, as capturing just a few additional transactions in these regions yields millions in value.
+	• Optimize International, West, and East: Investigate why these high-volume regions generate low overall revenue. Consider introducing minimum order thresholds, upselling higher-margin categories (like Grocery, Entertainment, or Utilities), or reducing acquisition spend if margins are too thin.
+
 
 3. Customer Segmentation & Engagement
 
+
+
 4. Operational Efficiency
+
+
