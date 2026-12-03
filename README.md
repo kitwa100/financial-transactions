@@ -257,9 +257,31 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 3. Customer Segmentation & Engagement
 
+Key Insights
 
+• Account Value Concentration: In Distribution Amounts by Account Type, Salary accounts hold the highest individual balance outliers (reaching nearly 8M–9M), followed by Savings (~5.5M). Most standard accounts cluster near zero, indicating a heavily skewed distribution driven by high-net-worth customers.
+• High-Spend Categories: The Amount by Account and Merchant heatmap shows that Credit Card users drive the highest single-category spending, peaking in Grocery (118,603) and Online Shopping (103,517). Salary accounts also show high spending in Healthcare (103,610).
+• Fee Anomalies: In Regional Preference by Type, there is a massive outlier spike (reaching ~100) under Fee transactions for one specific region, while standard deposits, purchases, and withdrawals remain consistently below 30.
+• Steady Transaction Velocity: Transaction Velocity for Account remains stable between Jul 2023 and Jul 2024, with transaction_count hovering around 1 and a flat 7d_rolling_avg baseline, showing predictable baseline engagement with occasional spikes up to 2–3.
 
 4. Operational Efficiency
+
+
+1. Financial Impact Breakdown
+
+
+Transaction Status	Financial Impact	Share of Total Volume	Operational Meaning
+Completed	88.0M	88.09%	Realized revenue/processed volume
+Failed	6.9M	6.91%	Direct revenue leakage or rejected transactions
+Pending	5.0M	5.01%	Bottlenecked capital awaiting settlement or review
+Total Volume	99.9M	100.00%	Overall transaction throughput
+
+
+2. Key Insights
+
+• High Core Reliability with Meaningful Leakage. While an 88.09% completion rate shows strong baseline throughput, 6.9M in failed transactions represents significant direct leakage that erodes bottom-line efficiency.
+• Liquidity Drag from Pending Volume. Holding 5.0M in pending status ties up working capital and introduces churn or cancellation risk if settlement times lag.
+• Broken Trend Visibility. The Daily Transaction Ratio chart (spanning Jan 2023 to Jan 2025) contains no plotted data lines despite displaying a valid legend and axes, preventing historical trend or anomaly detection.
 
 
 ## Recommendations
@@ -281,8 +303,27 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 3. Customer Segmentation & Engagement
 
+Strategic Recommendations
+
+1. Launch High-Balance Retention Programs: Since Salary and Savings accounts hold extreme multi-million outliers, create dedicated wealth management or tiered interest perks to prevent churn among top-tier account holders.
+2. Target Credit Card Rewards: Tailor cashback and loyalty campaigns specifically toward Groceries and Online Shopping for Credit Card holders, and Healthcare partnerships for Salary account holders, as these represent your highest-volume spending verticals.
+3. Audit Regional Fee Spikes: Immediately investigate the specific region causing the 100-level spike in Fees to ensure it isn't driven by a billing error, penalty overcharge, or customer friction that could lead to account closures.
+4. Fix Dashboard Readability (UI/UX): On the right-hand legend, text labels are overlapping with the heatmap color bar (110k overlapping Current, 100k overlapping Savings, etc.). Separating the categorical legends from the continuous color scale will make the dashboard much easier for stakeholders to interpret.
+
 
 
 4. Operational Efficiency
 
+
+3. Actionable Recommendations
+
+1. Audit and Recover Failed Transactions (Target: 6.9M)
+	• Segment the 6.9M in failures by root cause (e.g., payment gateway timeouts, insufficient funds, fraud blocks, or API errors).
+	• Implement automated smart retries for soft declines and targeted customer notifications for hard declines to recapture a portion of lost volume.
+2. Accelerate Pending Settlements (Target: 5.0M)
+	• Identify aging thresholds for the 5.0M in pending transactions to see if funds are stuck in manual compliance reviews or third-party clearing delays.
+	• Automate low-risk approvals to convert pending volume into completed revenue faster.
+3. Fix the Daily Transaction Ratio Data Pipeline
+	• Check the underlying query, date-filtering logic, or series mapping for the right-hand chart (likely a Plotly or BI dashboard component) where the y-axis ranges from -1 to 4 without rendering traces.
+	• Restoring this chart is critical to determine whether the 6.91% failure rate is a recent spike or a steady historical baseline.
 
