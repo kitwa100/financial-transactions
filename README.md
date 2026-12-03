@@ -13,6 +13,29 @@
 ## Project overview
 - This dataset contains tracking payment activity, spending patterns, and potential fraud across the dataset. Dataset is structured to support fraud detection, financial operations monitoring, and spending analytics.
 
+1. Fraud Detection & Accuracy KPIs
+
+- Fraud Rate (1.25%). Shown in the Overall Distribution of Flagged Financial chart, 10 out of 800 transactions are flagged as fraudulent (1), while 790 are legitimate (0). This measures the overall exposure to fraudulent activity.-
+- Precision & Recall (100% in this sample). The Fraud Flags Confusion Matrix evaluates how well the detection system performs:
+    - True Positives (10). Actual fraud cases correctly flagged.
+	- True Negatives (790). Legitimate transactions correctly cleared.
+	- False Positives (0). Legitimate customers mistakenly blocked (also known as the False Decline Rate, which is 0% here).
+	- False Negatives (0). Fraudulent transactions missed by the system.
+
+2. Risk Concentration KPIs
+
+- Flagged Volume by Merchant Category. Identifies where fraud attempts cluster most frequently. Here, Utilities (3), Entertainment (2), and Online Shopping (2) account for the highest volume of suspicious activity, followed by Fuel (1), Grocery (1), and Travel (1).
+- Flagged Volume by Region. Tracks geographic risk exposure. Central, International, South, and West each show 2 flagged transactions, while East and North show 1 each.
+- Category-by-Region Concentration. The bottom-left heatmap cross-references merchant types with regions to pinpoint specific high-risk intersections (e.g., Central Travel, Central Entertainment, and International Entertainment each showing 1 flagged incident).
+
+3. Transaction Settlement KPIs
+
+-The Total Amount by Transaction Status chart measures payment processing reliability by value:
+
+    - Metric	Value	Share of Total Volume	Meaning
+    - Completed Volume	87,592,061.81	92.66%	Total monetary value successfully processed and settled.
+    - Failed Volume	6,938,040.09	7.34%	Total monetary value lost or delayed due to declined cards, network errors, or fraud blocks.
+
 ### Schema Overview
 
 - Identifiers & Time. transaction_id (Primary Key) and transaction_date (ISO timestamp) track unique events and velocity.
