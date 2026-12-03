@@ -243,32 +243,26 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 ## Insights
 
-##### 1. Fraud & Risk 
-• Investigate the Confusion Matrix: Your model shows 100% accuracy (790 True Negatives, 10 True Positives, and 0 False Positives/Negatives). In real-world financial data, a zero-error rate is rare and usually indicates overfitting or data leakage (where target information accidentally leaks into the training features).
-• Address Class Imbalance: Out of 800 total transactions, only 10 (1.25%) are flagged as fraud. Relying on raw accuracy can be misleading with this level of imbalance; ensure you are evaluating the model using Precision-Recall curves on unseen out-of-time test data.
+###### 1. Fraud & Risk 
+- Investigate the Confusion Matrix: Your model shows 100% accuracy (790 True Negatives, 10 True Positives, and 0 False Positives/Negatives). In real-world financial data, a zero-error rate is rare and usually indicates overfitting or data leakage (where target information accidentally leaks into the training features).
+- Address Class Imbalance: Out of 800 total transactions, only 10 (1.25%) are flagged as fraud. Relying on raw accuracy can be misleading with this level of imbalance; ensure you are evaluating the model using Precision-Recall curves on unseen out-of-time test data.
 
-##### 2. Revenue & Growth Analytics
+###### 2. Revenue & Growth Analytics
 
-• High Volume Does Not Equal High Value: Your top regions by transaction count—International (133), West (128), and East (120)—do not appear in your top regions by revenue. Conversely, South ($22M), Central ($16M), and North-East ($15M) generate massive revenue from a much lower transaction volume, indicating high-ticket enterprise or B2B activity in those areas.
-• Severe Data Categorization Gaps: The "Unknown" merchant category holds the highest Average Order Value (AOV) at 286,211.84, nearly double the second-highest category (Grocery at 169,460.90). Leaving your highest-value transactions uncategorized hides your most profitable revenue stream.
-• Anomalous Revenue Spike: In the Daily Amount Growth by Currency chart, a single outlier spike reaches over 250k around late September/October 2023, while daily baseline performance stays near zero. This single event is likely skewing your overall averages.
-• Low Daily Transaction Frequency: Transaction volume fluctuates strictly between 1 and 3 transactions per day across all types (Deposits, Fees, Purchases, Refunds, Transfers, Withdrawals). Your business relies on low-frequency, high-value transactions rather than high-volume retail flow.
-• Dashboard Design Flaws: On the right side of the dashboard, the categorical legend (INR, International, Deposit, etc.) overlaps directly with the continuous color scale bar (100k–250k), making it impossible to read color mappings accurately.
+- High Volume Does Not Equal High Value: Your top regions by transaction count—International (133), West (128), and East (120)—do not appear in your top regions by revenue. Conversely, South ($22M), Central ($16M), and North-East ($15M) generate massive revenue from a much lower transaction volume, indicating high-ticket enterprise or B2B activity in those areas.
+- Severe Data Categorization Gaps: The "Unknown" merchant category holds the highest Average Order Value (AOV) at 286,211.84, nearly double the second-highest category (Grocery at 169,460.90). Leaving your highest-value transactions uncategorized hides your most profitable revenue stream.
+- Anomalous Revenue Spike: In the Daily Amount Growth by Currency chart, a single outlier spike reaches over 250k around late September/October 2023, while daily baseline performance stays near zero. This single event is likely skewing your overall averages.
+- Low Daily Transaction Frequency: Transaction volume fluctuates strictly between 1 and 3 transactions per day across all types (Deposits, Fees, Purchases, Refunds, Transfers, Withdrawals). Your business relies on low-frequency, high-value transactions rather than high-volume retail flow.
+- Dashboard Design Flaws: On the right side of the dashboard, the categorical legend (INR, International, Deposit, etc.) overlaps directly with the continuous color scale bar (100k–250k), making it impossible to read color mappings accurately.
 
-3. Customer Segmentation & Engagement
+###### 3. Customer Segmentation & Engagement
 
-Key Insights
+- Account Value Concentration: In Distribution Amounts by Account Type, Salary accounts hold the highest individual balance outliers (reaching nearly 8M–9M), followed by Savings (~5.5M). Most standard accounts cluster near zero, indicating a heavily skewed distribution driven by high-net-worth customers.
+- High-Spend Categories: The Amount by Account and Merchant heatmap shows that Credit Card users drive the highest single-category spending, peaking in Grocery (118,603) and Online Shopping (103,517). Salary accounts also show high spending in Healthcare (103,610).
+- Fee Anomalies: In Regional Preference by Type, there is a massive outlier spike (reaching ~100) under Fee transactions for one specific region, while standard deposits, purchases, and withdrawals remain consistently below 30.
+- Steady Transaction Velocity: Transaction Velocity for Account remains stable between Jul 2023 and Jul 2024, with transaction_count hovering around 1 and a flat 7d_rolling_avg baseline, showing predictable baseline engagement with occasional spikes up to 2–3.
 
-• Account Value Concentration: In Distribution Amounts by Account Type, Salary accounts hold the highest individual balance outliers (reaching nearly 8M–9M), followed by Savings (~5.5M). Most standard accounts cluster near zero, indicating a heavily skewed distribution driven by high-net-worth customers.
-• High-Spend Categories: The Amount by Account and Merchant heatmap shows that Credit Card users drive the highest single-category spending, peaking in Grocery (118,603) and Online Shopping (103,517). Salary accounts also show high spending in Healthcare (103,610).
-• Fee Anomalies: In Regional Preference by Type, there is a massive outlier spike (reaching ~100) under Fee transactions for one specific region, while standard deposits, purchases, and withdrawals remain consistently below 30.
-• Steady Transaction Velocity: Transaction Velocity for Account remains stable between Jul 2023 and Jul 2024, with transaction_count hovering around 1 and a flat 7d_rolling_avg baseline, showing predictable baseline engagement with occasional spikes up to 2–3.
-
-4. Operational Efficiency
-
-
-1. Financial Impact Breakdown
-
+###### 4. Operational Efficiency
 
 Transaction Status	Financial Impact	Share of Total Volume	Operational Meaning
 Completed	88.0M	88.09%	Realized revenue/processed volume
@@ -276,34 +270,29 @@ Failed	6.9M	6.91%	Direct revenue leakage or rejected transactions
 Pending	5.0M	5.01%	Bottlenecked capital awaiting settlement or review
 Total Volume	99.9M	100.00%	Overall transaction throughput
 
-
-2. Key Insights
-
-• High Core Reliability with Meaningful Leakage. While an 88.09% completion rate shows strong baseline throughput, 6.9M in failed transactions represents significant direct leakage that erodes bottom-line efficiency.
-• Liquidity Drag from Pending Volume. Holding 5.0M in pending status ties up working capital and introduces churn or cancellation risk if settlement times lag.
-• Broken Trend Visibility. The Daily Transaction Ratio chart (spanning Jan 2023 to Jan 2025) contains no plotted data lines despite displaying a valid legend and axes, preventing historical trend or anomaly detection.
+- High Core Reliability with Meaningful Leakage. While an 88.09% completion rate shows strong baseline throughput, 6.9M in failed transactions represents significant direct leakage that erodes bottom-line efficiency.
+- Liquidity Drag from Pending Volume. Holding 5.0M in pending status ties up working capital and introduces churn or cancellation risk if settlement times lag.
+- Broken Trend Visibility. The Daily Transaction Ratio chart (spanning Jan 2023 to Jan 2025) contains no plotted data lines despite displaying a valid legend and axes, preventing historical trend or anomaly detection.
 
 
 ## Recommendations
 
-1. Fraud & Risk Management
+###### 1. Fraud & Risk Management
 
-• Tighten Controls on Top Categories: Focus real-time verification (like 2FA or step-up authentication) on Utilities (3 flags), Entertainment (2 flags), and Online Shopping (2 flags), which account for 70% of all flagged activity.
-• Monitor Key Regions: Central, International, South, and West regions each show 2 flagged transactions. Specifically, watch out for Online Shopping in the South/West and Entertainment in Central/International, as shown in the Risk Concentration heatmap
+- Tighten Controls on Top Categories: Focus real-time verification (like 2FA or step-up authentication) on Utilities (3 flags), Entertainment (2 flags), and Online Shopping (2 flags), which account for 70% of all flagged activity.
+- Monitor Key Regions: Central, International, South, and West regions each show 2 flagged transactions. Specifically, watch out for Online Shopping in the South/West and Entertainment in Central/International, as shown in the Risk Concentration heatmap
 
-2. Revenue & Growth Analytics
+###### 2. Revenue & Growth Analytics
 
 1. Fix Data Ingestion & Merchant Tagging (Immediate)
-	• Audit the transactions falling under the "Unknown" merchant category to identify the underlying industry or client type.
-	• Investigate the late-2023 spike (>250k) to confirm whether it was a legitimate one-off enterprise payment, a bulk transfer, or a duplicate data entry error.
+	- Audit the transactions falling under the "Unknown" merchant category to identify the underlying industry or client type.
+	- Investigate the late-2023 spike (>250k) to confirm whether it was a legitimate one-off enterprise payment, a bulk transfer, or a duplicate data entry error.
 2. Reallocate Marketing & Sales Focus (Short-Term)
-	• Double down on South, Central, and North-East: Focus high-touch sales and retention efforts here, as capturing just a few additional transactions in these regions yields millions in value.
-	• Optimize International, West, and East: Investigate why these high-volume regions generate low overall revenue. Consider introducing minimum order thresholds, upselling higher-margin categories (like Grocery, Entertainment, or Utilities), or reducing acquisition spend if margins are too thin.
+	- Double down on South, Central, and North-East: Focus high-touch sales and retention efforts here, as capturing just a few additional transactions in these regions yields millions in value.
+	- Optimize International, West, and East: Investigate why these high-volume regions generate low overall revenue. Consider introducing minimum order thresholds, upselling higher-margin categories (like Grocery, Entertainment, or Utilities), or reducing acquisition spend if margins are too thin.
 
 
-3. Customer Segmentation & Engagement
-
-Strategic Recommendations
+###### 3. Customer Segmentation & Engagement
 
 1. Launch High-Balance Retention Programs: Since Salary and Savings accounts hold extreme multi-million outliers, create dedicated wealth management or tiered interest perks to prevent churn among top-tier account holders.
 2. Target Credit Card Rewards: Tailor cashback and loyalty campaigns specifically toward Groceries and Online Shopping for Credit Card holders, and Healthcare partnerships for Salary account holders, as these represent your highest-volume spending verticals.
@@ -312,18 +301,15 @@ Strategic Recommendations
 
 
 
-4. Operational Efficiency
-
-
-3. Actionable Recommendations
+###### 4. Operational Efficiency
 
 1. Audit and Recover Failed Transactions (Target: 6.9M)
-	• Segment the 6.9M in failures by root cause (e.g., payment gateway timeouts, insufficient funds, fraud blocks, or API errors).
-	• Implement automated smart retries for soft declines and targeted customer notifications for hard declines to recapture a portion of lost volume.
+	- Segment the 6.9M in failures by root cause (e.g., payment gateway timeouts, insufficient funds, fraud blocks, or API errors).
+	- Implement automated smart retries for soft declines and targeted customer notifications for hard declines to recapture a portion of lost volume.
 2. Accelerate Pending Settlements (Target: 5.0M)
-	• Identify aging thresholds for the 5.0M in pending transactions to see if funds are stuck in manual compliance reviews or third-party clearing delays.
-	• Automate low-risk approvals to convert pending volume into completed revenue faster.
+	- Identify aging thresholds for the 5.0M in pending transactions to see if funds are stuck in manual compliance reviews or third-party clearing delays.
+	- Automate low-risk approvals to convert pending volume into completed revenue faster.
 3. Fix the Daily Transaction Ratio Data Pipeline
-	• Check the underlying query, date-filtering logic, or series mapping for the right-hand chart (likely a Plotly or BI dashboard component) where the y-axis ranges from -1 to 4 without rendering traces.
-	• Restoring this chart is critical to determine whether the 6.91% failure rate is a recent spike or a steady historical baseline.
+	- Check the underlying query, date-filtering logic, or series mapping for the right-hand chart (likely a Plotly or BI dashboard component) where the y-axis ranges from -1 to 4 without rendering traces.
+	- Restoring this chart is critical to determine whether the 6.91% failure rate is a recent spike or a steady historical baseline.
 
