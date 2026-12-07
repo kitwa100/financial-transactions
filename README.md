@@ -302,8 +302,10 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 | Pending | 5.0M | 5.01% | Bottlenecked capital awaiting settlement or review |
 | Total Volume | 99.9M | 100.00% | Overall transaction throughput |
 
-- High Core Reliability with Meaningful Leakage. While an 88.09% completion rate shows strong baseline throughput, 6.9M in failed transactions represents significant direct leakage that erodes bottom-line efficiency.
-- Liquidity Drag from Pending Volume. Holding 5.0M in pending status ties up working capital and introduces churn or cancellation risk if settlement times lag.
+- Significant Unsettled & Lost Volume. Nearly 12% (11.9M) of total financial volume is either failed or stuck in a pending state, representing a substantial bottleneck in cash flow realization.
+- High Failure Exposure. The 6.9M in failed transactions exceeds pending volume by 1.9M, signaling potential payment gateway errors, strict fraud rule false positives, or insufficient customer funds.
+- Broken Time-Series Visualization. The Daily Transaction Ratio chart (spanning Jan 2023 to Jan 2025) displays the 1:1 Parity reference line without any plotted data series, preventing trend or anomaly detection over time.
+.
 
 <img width="800" height="400" alt="opar_eff01" src="https://github.com/user-attachments/assets/862388b5-be4c-47e2-b055-5cd28e40dcbd" />
 
@@ -333,13 +335,7 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 ###### 4. Operational Efficiency
 
-1. Audit and Recover Failed Transactions (Target: 6.9M)
-	- Segment the 6.9M in failures by root cause (e.g., payment gateway timeouts, insufficient funds, fraud blocks, or API errors).
-	- Implement automated smart retries for soft declines and targeted customer notifications for hard declines to recapture a portion of lost volume.
-2. Accelerate Pending Settlements (Target: 5.0M)
-	- Identify aging thresholds for the 5.0M in pending transactions to see if funds are stuck in manual compliance reviews or third-party clearing delays.
-	- Automate low-risk approvals to convert pending volume into completed revenue faster.
-3. Fix the Daily Transaction Ratio Data Pipeline
-	- Check the underlying query, date-filtering logic, or series mapping for the right-hand chart (likely a Plotly or BI dashboard component) where the y-axis ranges from -1 to 4 without rendering traces.
-	- Restoring this chart is critical to determine whether the 6.91% failure rate is a recent spike or a steady historical baseline.
+1. Fix the Daily Transaction Ratio Chart. Check the underlying data query, date-filtering logic, or column mapping for the right-hand Plotly subplot so the daily ratio line renders properly against the 1:1 Parity benchmark.
+2. Audit the 6.9M Failed Volume. Segment failed transactions by error code, payment method, and fraud flag status (is_flagged) to separate legitimate technical declines from overly aggressive automated blocks.
+3. Clear the 5.0M Pending Backlog. Review aging thresholds for pending items and implement automated retry or reconciliation workflows for transactions stuck beyond standard settlement windows.
 
