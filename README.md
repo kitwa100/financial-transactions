@@ -270,6 +270,9 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 ###### 1. Fraud & Risk 
 - Investigate the Confusion Matrix: Your model shows 100% accuracy (790 True Negatives, 10 True Positives, and 0 False Positives/Negatives). In real-world financial data, a zero-error rate is rare and usually indicates overfitting or data leakage (where target information accidentally leaks into the training features).
 
+<img width="1500" height="1000" alt="fraud_risk01" src="https://github.com/user-attachments/assets/1ce62efb-6c9e-47af-91f5-9fe82a03a1ec" />
+
+
 ###### 2. Revenue & Growth Analytics
 
 - High Volume Does Not Equal High Value: International (133), West (128), and East (120)—do not appear in your top regions by revenue. Conversely, South ($22M), Central ($16M), and North-East ($15M) generate massive revenue from a much lower transaction volume, indicating high-ticket enterprise or B2B activity in those areas.
@@ -277,12 +280,18 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 - Anomalous Revenue Spike: In the Daily Amount Growth by Currency chart, a single outlier spike reaches over 250k around late September/October 2023, while daily baseline performance stays near zero. This single event is likely skewing your overall averages.
 - Low Daily Transaction Frequency: Transaction volume fluctuates strictly between 1 and 3 transactions per day across all types (Deposits, Fees, Purchases, Refunds, Transfers, Withdrawals). Your business relies on low-frequency, high-value transactions rather than high-volume retail flow.
 
+<img width="1000" height="1200" alt="reve_growth01" src="https://github.com/user-attachments/assets/eadcfa6c-80af-4d3d-a1f8-8ef9eadb48c7" />
+
+
 ###### 3. Customer Segmentation & Engagement
 
 - Account Value Concentration: In Distribution Amounts by Account Type, Salary accounts hold the highest individual balance outliers (reaching nearly 8M–9M), followed by Savings (~5.5M). Most standard accounts cluster near zero, indicating a heavily skewed distribution driven by high-net-worth customers.
 - High-Spend Categories: The Amount by Account and Merchant heatmap shows that Credit Card users drive the highest single-category spending, peaking in Grocery (118,603) and Online Shopping (103,517). Salary accounts also show high spending in Healthcare (103,610).
 - Fee Anomalies: In Regional Preference by Type, there is a massive outlier spike (reaching ~100) under Fee transactions for one specific region, while standard deposits, purchases, and withdrawals remain consistently below 30.
 - Steady Transaction Velocity: Transaction Velocity for Account remains stable between Jul 2023 and Jul 2024, with transaction_count hovering around 1 and a flat 7d_rolling_avg baseline, showing predictable baseline engagement with occasional spikes up to 2–3.
+
+<img width="900" height="800" alt="cust_segm01" src="https://github.com/user-attachments/assets/c9d5a502-1158-430d-a854-cc73f6a98313" />
+
 
 ###### 4. Operational Efficiency
 
@@ -295,6 +304,9 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 - High Core Reliability with Meaningful Leakage. While an 88.09% completion rate shows strong baseline throughput, 6.9M in failed transactions represents significant direct leakage that erodes bottom-line efficiency.
 - Liquidity Drag from Pending Volume. Holding 5.0M in pending status ties up working capital and introduces churn or cancellation risk if settlement times lag.
+
+<img width="800" height="400" alt="opar_eff01" src="https://github.com/user-attachments/assets/862388b5-be4c-47e2-b055-5cd28e40dcbd" />
+
 
 ## Recommendations
 
