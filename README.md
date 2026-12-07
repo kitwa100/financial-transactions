@@ -286,7 +286,7 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 ###### 4. Operational Efficiency
 
 | Transaction Status | Financial Impact | Share of Total Volume | Operational Meaning |
-|:--|:--:|:--:|--:|
+|:--|:--:|:--:|:--|
 | Completed	| 88.0M | 88.09% | Realized revenue processed volume |
 | Failed | 6.9M | 6.91% | Direct revenue leakage or rejected transactions |
 | Pending | 5.0M | 5.01% | Bottlenecked capital awaiting settlement or review |
