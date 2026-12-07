@@ -299,7 +299,7 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 ###### 1. Fraud & Risk Management
 
-- Tighten Controls on Top Categories: Focus real-time verification (like 2FA or step-up authentication) on Utilities (3 flags), Entertainment (2 flags), and Online Shopping (2 flags), which account for 70% of all flagged activity.
+- Tighten Controls on Top Categories: Focus real-time verification on Utilities (3 flags), Entertainment (2 flags), and Online Shopping (2 flags), which account for 70% of all flagged activity.
 - Monitor Key Regions: Central, International, South, and West regions each show 2 flagged transactions. Specifically, watch out for Online Shopping in the South/West and Entertainment in Central/International, as shown in the Risk Concentration heatmap
 
 ###### 2. Revenue & Growth Analytics
