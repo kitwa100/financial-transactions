@@ -317,9 +317,6 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 1. Launch High-Balance Retention Programs: Since Salary and Savings accounts hold extreme multi-million outliers, create dedicated wealth management or tiered interest perks to prevent churn among top-tier account holders.
 2. Target Credit Card Rewards: Tailor cashback and loyalty campaigns specifically toward Groceries and Online Shopping for Credit Card holders, and Healthcare partnerships for Salary account holders, as these represent your highest-volume spending verticals.
 3. Audit Regional Fee Spikes: Immediately investigate the specific region causing the 100-level spike in Fees to ensure it isn't driven by a billing error, penalty overcharge, or customer friction that could lead to account closures.
-4. Fix Dashboard Readability (UI/UX): On the right-hand legend, text labels are overlapping with the heatmap color bar (110k overlapping Current, 100k overlapping Savings, etc.). Separating the categorical legends from the continuous color scale will make the dashboard much easier for stakeholders to interpret.
-
-
 
 ###### 4. Operational Efficiency
 
