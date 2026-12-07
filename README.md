@@ -32,9 +32,10 @@
 
 -The Total Amount by Transaction Status chart measures payment processing reliability by value:
 
-    - Metric	Value	Share of Total Volume	Meaning
-    - Completed Volume	87,592,061.81	92.66%	Total monetary value successfully processed and settled.
-    - Failed Volume	6,938,040.09	7.34%	Total monetary value lost or delayed due to declined cards, network errors, or fraud blocks.
+| Metric | Value | Share of Total Volume | Meaning |
+| :---|:---:|:---:|:---| 
+| Completed Volume | 87,592,061.81 | 92.66%	| Total monetary value successfully processed and settled. |
+| Failed Volume | 6,938,040.09 | 7.34% | Total monetary value lost or delayed due to declined cards, network errors, or fraud blocks. |
 
 ### Schema Overview
 
