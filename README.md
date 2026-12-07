@@ -294,8 +294,6 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 - High Core Reliability with Meaningful Leakage. While an 88.09% completion rate shows strong baseline throughput, 6.9M in failed transactions represents significant direct leakage that erodes bottom-line efficiency.
 - Liquidity Drag from Pending Volume. Holding 5.0M in pending status ties up working capital and introduces churn or cancellation risk if settlement times lag.
-- Broken Trend Visibility. The Daily Transaction Ratio chart (spanning Jan 2023 to Jan 2025) contains no plotted data lines despite displaying a valid legend and axes, preventing historical trend or anomaly detection.
-
 
 ## Recommendations
 
