@@ -285,11 +285,12 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 ###### 4. Operational Efficiency
 
-Transaction Status	Financial Impact	Share of Total Volume	Operational Meaning
-Completed	88.0M	88.09%	Realized revenue/processed volume
-Failed	6.9M	6.91%	Direct revenue leakage or rejected transactions
-Pending	5.0M	5.01%	Bottlenecked capital awaiting settlement or review
-Total Volume	99.9M	100.00%	Overall transaction throughput
+| Transaction Status | Financial Impact | Share of Total Volume | Operational Meaning |
+|:--|:--:|:--:|--:|
+| Completed	| 88.0M | 88.09% | Realized revenue processed volume |
+| Failed | 6.9M | 6.91% | Direct revenue leakage or rejected transactions |
+| Pending | 5.0M | 5.01% | Bottlenecked capital awaiting settlement or review |
+| Total Volume | 99.9M | 100.00% | Overall transaction throughput |
 
 - High Core Reliability with Meaningful Leakage. While an 88.09% completion rate shows strong baseline throughput, 6.9M in failed transactions represents significant direct leakage that erodes bottom-line efficiency.
 - Liquidity Drag from Pending Volume. Holding 5.0M in pending status ties up working capital and introduces churn or cancellation risk if settlement times lag.
