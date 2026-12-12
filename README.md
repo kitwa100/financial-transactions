@@ -69,7 +69,7 @@
 1. Changing the datatype 
 2. Removing duplicate
 
-## Exploratory Data Analysis
+## Exploratory Data Analysis (EDA)
 
 ### 1. Fraud & Risk Management
 1. What is the overall false positive rate of our fraud flags (is_flagged)?
