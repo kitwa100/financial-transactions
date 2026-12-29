@@ -44,6 +44,7 @@
 - Valuation. amount (numeric) and currency (USD, EUR, KES, GBP) capture transaction scale and FX exposure.
 - Context & Risk. merchant_category (e.g., Electronics, Travel, Crypto, Groceries), region (NA, EMEA, APAC, LATAM), status (Completed, Pending, Failed, Reversed), and is_flagged (Boolean) support compliance and risk scoring.
 
+C:\Users\PC\Downloads\Financial Operations, Spending &  Fraud Analytics Report.pptx
 
 ## Problem Statement
 
