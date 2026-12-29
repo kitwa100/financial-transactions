@@ -44,8 +44,6 @@
 - Valuation. amount (numeric) and currency (USD, EUR, KES, GBP) capture transaction scale and FX exposure.
 - Context & Risk. merchant_category (e.g., Electronics, Travel, Crypto, Groceries), region (NA, EMEA, APAC, LATAM), status (Completed, Pending, Failed, Reversed), and is_flagged (Boolean) support compliance and risk scoring.
 
-C:\Users\PC\Downloads\Financial Operations, Spending &  Fraud Analytics Report.pptx
-
 ## Problem Statement
 
 - Background: The core objective is to predict whether a financial transaction is high-risk (is_flagged) based on its timing, monetary value, account details, and geographic context, while minimizing false positives for legitimate customers.  
