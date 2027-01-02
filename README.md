@@ -340,17 +340,17 @@ A heatmap highlights exact pockets of high-value spending across categories and 
 
 ## Business Decision
 
-1. Immediate Revenue Recovery (Settlement & Operations)
+##### 1. Immediate Revenue Recovery (Settlement & Operations)
 
 - Audit the $6,938,040.09 Failed Volume: With only 10 transactions flagged for fraud (1.25% of volume), fraud blocks alone likely do not account for the 7.34% in failed monetary value. Separate technical declines (network errors, gateway timeouts) from customer declines (insufficient funds, expired cards) to recover legitimate lost revenue.
 - Implement Automated Retry Logic: Set up smart payment retries for soft declines (such as temporary network errors) to push your completion rate closer to industry benchmarks (typically 95%+).
 
-2. Targeted Fraud Prevention (Risk Concentration)
+##### 2. Targeted Fraud Prevention (Risk Concentration)
 
 - Tighten Rules on Top Categories: Utilities (3), Entertainment (2), and Online Shopping (2) account for 70% of all flagged fraud. Apply stricter verification—such as 3D Secure (3DS) authentication or velocity checks—specifically to these three merchant categories without adding friction to lower-risk categories.
 - Monitor High-Risk Intersections: Focus manual review resources on geographic-category hotspots identified in your heatmap, particularly Central (Travel, Entertainment) and International (Entertainment), rather than applying blanket regional blocks.
 
-3. Model Validation & Monitoring (Detection Accuracy)
+##### 3. Model Validation & Monitoring (Detection Accuracy)
 
 - Stress-Test the 100% Precision/Recall Score: Achieving zero false positives and zero false negatives on an 800-row sample is ideal, but in production, a 0% false positive rate often signals that rules may be overfitted to historical patterns or only catching obvious fraud.
 - Expand Sample Size & Monitor Drift: Validate this detection model against a larger, out-of-sample dataset (e.g., 10,000+ transactions) to ensure emerging fraud tactics do not slip through as false negatives.
